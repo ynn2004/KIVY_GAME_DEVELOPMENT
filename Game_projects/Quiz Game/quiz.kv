@@ -1,0 +1,55 @@
+MainWidget:
+
+
+<MainWidget>:
+
+    rows: 3
+
+    RelativeLayout:
+        canvas:
+            Color:
+                rgb: 0, .4, 1
+            Rectangle:
+                size: self.size
+        color: 0, 1, 0, 1
+        Label:
+            text: root.quiz_text
+    BoxLayout:
+        size_hint: 1, .2
+        Label:
+            text: root.quiz_answer
+        Button:
+            text: "Next"
+            size_hint: .2, 1
+            on_press: root.on_button_click_next()
+            disabled: not root.enable_next
+    BoxLayout:
+        spacing: 18
+        size_hint: 1, 1
+        BoxLayout:
+
+            orientation: "vertical"
+            Label:
+                text: root.label_a
+            Button:
+                text: "A"
+                on_press: root.on_button_click_a()
+                disabled: not root.enable_a
+        BoxLayout:
+            orientation: "vertical"
+            Label:
+                text: root.label_b
+            Button:
+                text: "B"
+                on_press: root.on_button_click_b()
+                disabled: not root.enable_b
+        BoxLayout:
+            orientation: "vertical"
+            Label:
+                text: root.label_c
+            Button:
+                text: "C"
+                on_press: root.on_button_click_c()
+                disabled: not root.enable_c
+
+

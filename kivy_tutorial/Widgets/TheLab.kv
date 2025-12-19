@@ -1,0 +1,177 @@
+ImagesExample:
+
+<ImagesExample@GridLayout>:
+    cols: 3
+    Image:
+        source: "images/cake.jpg"
+    Image:
+        source: "images/cake.jpg"
+        allow_stretch: True
+    Image:
+        source: "images/cake.jpg"
+        allow_stretch: True
+        keep_ratio: False
+
+
+<WidgetsExample>:
+    cols: 3
+    ToggleButton:
+        text: "OFF"
+        on_state:  root.on_toggle_button_state(self)
+        size_hint: None, 1
+        width: "100dp"
+
+    Button:
+        text: "Counter"
+        on_press: root.on_button_click() #root.: cause it is the widgetsExamples function not self. for the Button
+        disabled: not root.toggled
+
+    Label:
+        size_hint: 1, 1
+        text: root.my_text
+        font_name: "fonts/Lcd.ttf"
+        font_size: 80
+        color: 1, .5,  1, .8
+
+    Switch:
+        id: my_switch
+        on_active: root.on_switch_active(self)
+        size_hint: None, 1
+        width: "100dp"
+        active: True
+
+    Slider:
+        id: my_slider
+        min: 0
+        max: 100
+        value: 50
+        #on_value: root.slider_value(self)
+        orientation: "vertical"
+        disabled: not my_switch.active
+
+    BoxLayout:
+        orientation: "vertical"
+        Label:
+            text: str(int(my_slider.value))
+            font_size: 50
+        ProgressBar:
+            max: 100
+            value: my_slider.value
+
+    TextInput:
+        id: text_id
+        text: "foo"
+        size_hint: None, 1
+        width: "100dp"
+        multiline: False
+        on_text_validate: root.text_validation(self)
+    Label:
+        text: "Your name is: " + root.text_input_str
+
+
+
+
+
+<PageLayoutExample@PageLayout>:
+    MainWidget:
+    BoxLayoutExample:
+    GridLayoutExample:
+
+
+
+
+<ScrollViewExample@ScrollView>: #can take only one child
+    StackLayoutExample:
+        size_hint: 1, None
+        height: self.minimum_height
+
+<StackLayoutExample>:
+    # orientation: "(left, right)-(top,bottom) "
+    #orientation: "lr-bt"
+    #padding: (28, 28, 28, 28)
+    #spacing: 18
+
+
+<GridLayoutExample@GridLayout>:
+    rows : 2
+    #cols: 4
+
+    Button:
+        text: "A"
+        size_hint: None, .5
+        width: 68
+
+    BoxLayoutExample:
+
+    Button:
+        text: "c"
+    Button:
+        text: "D"
+        size_hint: None, .5
+        width: 68
+    Button:
+        text: "E"
+    Button:
+        text: "F"
+
+
+
+<AnchorLayoutExample>:
+    #right, left, center
+    anchor_x: "center"
+    #top, bottom, center
+    anchor_y: "top"
+
+    BoxLayout:
+        size_hint: .4, .4
+        Button:
+            text: "A"
+            size_hint: 1, .5
+            pos_hint: {"top" : .5}
+
+        Button:
+            text: "B"
+
+
+
+
+
+<BoxLayoutExample>:
+    orientation: "horizontal"
+    Button:
+        text: "A"
+        #size: (200, 100)
+        #width: 100
+        #heigth: 200
+        size_hint: .5, .5
+        # x, center_x, right
+        # y, center_y, top
+        pos_hint: {"center_y": .5}
+
+    BoxLayout:
+        orientation: "vertical"
+        spacing: 10
+        Button:
+            text: "B1"
+        Button:
+            text: "B2"
+        Button:
+            text: "B3"
+        Button:
+            text: "B4"
+    Label:
+        text: "c"
+
+<MainWidget>:
+
+    Button:
+        text: "Hello"
+        pos: (500, 500)
+        size: (200, 100)
+        color: 0, 0, 1, 1
+    Label:
+        text: "My name is"
+        #pos: (0, 0)
+        #size: (100, 500)
+        color: 0, 1, 0, .5 # red, green, blue, contrast
+
